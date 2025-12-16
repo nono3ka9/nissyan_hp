@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ニッシャン堂</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { background-color: #fdf8f3; }
+  </style>
+</head>
+<body class="text-[#4a3a32] font-sans">
+
+  <!-- Header -->
+  <header class="bg-transparent pt-6">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="bg-white rounded-full border border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm">
+
+        <!-- Logo Image -->
+        <a href="#top" class="block flex-shrink-0">
+          <img src="img/top_icon.png" alt="腹話術パフォーマー ニッシャン堂" class="h-10" />
+        </a>
+
+        <!-- PC Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm tracking-widest">
+          <a href="#top" class="hover:opacity-70">TOP</a>
+          <a href="#profile" class="hover:opacity-70">プロフィール</a>
+          <a href="#media" class="hover:opacity-70">メディア</a>
+          <a href="#contact" class="bg-[#FFB6C1] text-[#5A4634] px-5 py-2 rounded-full text-xs">
+            お問い合わせ
+          </a>
+        </nav>
+
+        <!-- Hamburger Button -->
+        <button id="menuButton" class="md:hidden flex flex-col space-y-1" aria-label="menu">
+          <span class="w-6 h-0.5 bg-gray-600"></span>
+          <span class="w-6 h-0.5 bg-gray-600"></span>
+          <span class="w-6 h-0.5 bg-gray-600"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-4 bg-white rounded-2xl border border-gray-200 shadow-sm">
+        <nav class="flex flex-col px-6 py-6 space-y-4 text-sm">
+          <a href="#top" class="menu-link">TOP</a>
+          <a href="#profile" class="menu-link">プロフィール</a>
+          <a href="#media" class="menu-link">メディア</a>
+          <a href="#contact" class="bg-[#FFB6C1] text-[#5A4634] px-4 py-2 rounded-full text-center menu-link">
+            お問い合わせ
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row items-center md:items-start justify-center gap-12">
+      <img src="./img/nissyan.jpeg" alt="腹話術人形" class="w-64 md:w-72 border-4 border-pink-300 rounded-xl bg-white p-2" />
+      <div class="text-center mt-6 md:mt-12">
+        <h1 class="text-2xl md:text-3xl tracking-widest border-y border-pink-200 px-8 py-6 mb-6 leading-relaxed font-light">
+          笑顔と声で<br class="md:hidden" />心をつなぐ<br /> 腹話術の魔法
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="max-w-4xl mx-auto px-4 py-12">
+    <h3 class="text-lg tracking-widest mb-6">プロフィール</h3>
+    <div class="border-2 border-sky-200 rounded-xl bg-white p-8 leading-loose text-sm">
+      6体の腹話術人形を操ります！<br />
+      腹話術・パルーンアート・手品などを織りまぜて30〜60分<br />
+      「楽しい！」「すごい！」「面白い！」の3つが詰まった人物！<br />
+      2023年にはとなりの人間国宝さんに認定されました
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="text-center py-16 bg-[#FFFFF7]">
+    <h3 class="text-lg tracking-widest mb-6">出演依頼・その他お問い合わせ</h3>
+    <a href="#" class="inline-block bg-[#FFB6C1] text-[#5A4634] px-8 py-2 rounded-full text-sm">
+      お問い合わせ
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#F7F4EF] py-10">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
+      <img src="img/top_icon.png" alt="腹話術パフォーマー ニッシャン堂" class="h-10" />
+      <nav class="space-y-2">
+        <a href="#top" class="block">TOP</a>
+        <a href="#profile" class="block">プロフィール</a>
+        <a href="#media" class="block">メディア</a>
+      </nav>
+      <div class="space-y-2">
+        <p>Instagram @nishiyando_hukuyajutu</p>
+        <p>YouTube @ニッシャン堂</p>
+        <p>Ameba @tkakta777</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuLinks = document.querySelectorAll('.menu-link');
+
+    menuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+
+</body>
+</html>
